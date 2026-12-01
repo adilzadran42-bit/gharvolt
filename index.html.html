@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GharVolt — Daily Home Electronics, Stoves, Juicers & Torches in Pakistan</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            tealbrand: '#0F4C5C',
+            tealdark: '#09343F',
+            terracotta: '#EA580C',
+            terracottadark: '#C2410C',
+            alabaster: '#FAFAFA',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="bg-alabaster text-slate-900 antialiased pb-16 sm:pb-0">
+
+  <!-- Top Utility Trust Bar -->
+  <div class="bg-tealdark text-white text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="font-medium">✓ Tested Before Dispatch</span>
+        <span class="hidden sm:inline text-teal-200">|</span>
+        <span class="hidden sm:inline">100% Copper Motor Guarantee</span>
+        <span class="hidden md:inline text-teal-200">|</span>
+        <span class="hidden md:inline">Open-Parcel Check Available</span>
+      </div>
+      <div class="flex items-center gap-4 font-medium">
+        <a href="#catalog" class="hover:text-orange-300 transition">Free Delivery Over Rs. 8,000</a>
+        <a href="https://wa.me." target="_blank" rel="noopener" class="text-emerald-300 hover:text-emerald-200 transition">
+          WhatsApp: 0300-8427865
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-tealbrand flex items-center justify-center text-white font-display font-extrabold text-xl shadow-sm">
+          GV
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-xl tracking-tight text-tealbrand">Ghar<span class="text-terracotta">Volt</span></span>
+          <p class="text-[11px] text-slate-500 leading-none">Smart Home Power • PK</p>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="relative flex-1 max-w-xl">
+        <input
+          id="searchInput"
+          type="text"
+          oninput="renderProducts()"
+          placeholder="Search 25 items & 5 deals (stove, juicer, torch, kettle, iron)..."
+          class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-4 pr-10 py-2.5 text-sm focus:bg-white focus:border-tealbrand focus:outline-none transition"
+        />
+        <span class="absolute right-3 top-2.5 text-slate-400 text-sm">🔍</span>
+      </div>
+
+      <!-- Cart & WhatsApp Triggers -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="https://wa.me." target="_blank" rel="noopener" class="hidden md:inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2.5 text-xs font-semibold transition">
+          <span>WhatsApp Support</span>
+        </a>
+        <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 rounded-xl bg-tealbrand hover:bg-tealdark text-white px-4 py-2.5 text-sm font-semibold transition cursor-pointer">
+          <span>Cart</span>
+          <span id="cartCountBadge" class="bg-terracotta text-white text-xs font-bold px-2 py-0.5 rounded-full tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-tealdark via-tealbrand to-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 py-12 lg:py-16 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-block rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-200 text-xs font-semibold px-3.5 py-1">
+          Built for Pakistani Homes • Gas &amp; Power Load-Shedding Ready
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+          Gas Gone? Power Out? <span class="text-orange-400">Your Home Never Stops.</span>
+        </h1>
+        <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Heavy-duty infrared stoves, pure-copper juicer blenders, and long-range rechargeable torches—tested before dispatch with nationwide Cash on Delivery.
+        </p>
+
+        <!-- Quick Need Filter Pills -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="selectCategoryAndScroll('stoves')" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition cursor-pointer">
+            🔥 Stoves &amp; Heating
+          </button>
+          <button onclick="selectCategoryAndScroll('juicers')" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition cursor-pointer">
+            🥤 Juicers &amp; Kitchen
+          </button>
+          <button onclick="selectCategoryAndScroll('torches')" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition cursor-pointer">
+            🔦 Torches &amp; Power
+          </button>
+          <button onclick="selectCategoryAndScroll('home')" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition cursor-pointer">
+            🏠 Home Care
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#catalog" class="rounded-xl bg-terracotta hover:bg-terracottadark text-white font-semibold px-6 py-3.5 text-sm shadow-lg transition">
+            Browse 25 Single Items
+          </a>
+          <a href="#bundles" class="rounded-xl bg-white text-tealdark hover:bg-slate-100 font-semibold px-6 py-3.5 text-sm transition">
+            View 5 Saver Deals
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Spotlight Picture Slot (Slot #0) -->
+      <div class="lg:col-span-5">
+        <div class="bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta bg-orange-50 px-3 py-1 rounded-full">
+              Top Household Pick
+            </span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+              In Stock • COD
+            </span>
+          </div>
+          <div class="bg-slate-100 rounded-xl h-48 overflow-hidden flex items-center justify-center border border-slate-200/70 relative">
+            <img
+              src="images/hero-featured.jpg"
+              alt="GharVolt Featured Stove"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden flex-col items-center justify-center text-center p-4 text-slate-400">
+              <span class="text-4xl mb-1">🔥</span>
+              <span class="text-xs font-semibold text-slate-600">Hero Photo Slot</span>
+              <span class="text-[11px]">Save photo as: images/hero-featured.jpg</span>
+            </div>
+          </div>
+          <div>
+            <span class="inline-block text-[11px] font-semibold text-tealbrand bg-teal-50 px-2.5 py-0.5 rounded-full mb-1">
+              ✓ 100% QC Tested Before Dispatch
+            </span>
+            <h2 class="font-display font-bold text-lg text-slate-900">GharVolt 2200W Crystal Infrared Stove</h2>
+            <p class="text-xs text-slate-600 mt-1">Works with all flat-bottom pots (steel, clay, non-stick). Zero gas needed, fast boil, touch &amp; knob control.</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+            <div>
+              <span class="text-xs text-slate-400 line-through">Rs. 9,500</span>
+              <p class="font-display font-extrabold text-xl text-tealbrand tabular-nums">Rs. 7,499</p>
+            </div>
+            <button onclick="addToCart('item-01')" class="rounded-xl bg-terracotta hover:bg-terracottadark text-white font-semibold px-4 py-2.5 text-sm transition cursor-pointer">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Pillar Trust Strip -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="flex items-start gap-3">
+        <span class="text-2xl">🔌</span>
+        <div>
+          <h3 class="font-display font-bold text-sm text-slate-900">100% QC Tested</h3>
